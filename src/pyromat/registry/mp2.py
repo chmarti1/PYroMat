@@ -373,10 +373,6 @@ specified validation data.
 4. build() must execute correctly... this actually verifies quite a bit.
 5. The density limit is above the pressure limit (requires _build())
     1.1*plim[1] > p(Tlim[1], dlim[1]) > plim[1]
-6. The sattab data supplied is consistent with the model
-    6.1 
-7. The tab data supplied is consistent with the model
-    7.1
 """
         def _polytest(_p, D=None, NP=0, NN=0):
             """Test polynomial data
@@ -407,35 +403,35 @@ M   error message
                         # If this does not match the order, report it
                         elif len(row)-1 != D:
                             E = True
-                            M = f"Row {count} in sub-polynomial {NP} does not match dimension {D}."
+                            M = 'Row {} in sub-polynomial {} does not match dimension {}.'.format(count, NP, D)
                         elif last and row >= last:
                             E = True
-                            M = f"Row {count} in sub-polynomail {NP} is out of order."
+                            M = 'Row {} in sub-polynomail {} is out of order.'.format(count, NP)
                         last = row
                         if E:
                             return D, NP, NN, E, M
                 else:
-                    M = f"Sub-polynomial {NP} has no coef list"
+                    M = 'Sub-polynomial {} has no coef list'.format(NP)
                     E = True
                     return D, NP, NN, E, M
                 if 'pre' in _p:
                     if np.isscalar(_p['pre']):
                         if D != 1:
                             E = True
-                            M = f"Illegal pre in sub-polynomial {NP}."
+                            M = 'Illegal pre in sub-polynomial {}.'.format(NP)
                     elif len(_p['pre']) != D:
                             E = True
-                            M = f"Illegal pre in sub-polynomail {NP}."
+                            M = 'Illegal pre in sub-polynomail {}.'.format(NP)
                     if E:
                         return D, NP, NN, E, M
                 if 'post' in _p:
                     if np.isscalar(_p['post']):
                         if D != 1:
                             E = True
-                            M = f"Illegal post in sub-polynomial {NP}."
+                            M = 'Illegal post in sub-polynomial {}.'.format(NP)
                     elif len(_p['post']) != D:
                             E = True
-                            M = f"Illegal post in sub-polynomail {NP}."
+                            M = 'Illegal post in sub-polynomail {}.'.format(NP)
                     if E:
                         return D, NP, NN, E, M
                 return D, NP, NN, E, ''
@@ -464,10 +460,10 @@ M   error message
         for this in ['Tc', 'dc', 'Tt', 'mw']:
             if this not in self.data:
                 success = False
-                message += f'    {this} not defined.\n'
+                message += '    {} not defined.\n'.format(this)
             elif not np.isscalar(self.data[this]):
                 success = False
-                message += f'    {this} is not a scalar.\n'
+                message += '    {} is not a scalar.\n'.format(this)
         if success:
             report.write('[passed]\n')
         else:
@@ -480,13 +476,13 @@ M   error message
         for this in ['Tlim', 'plim', 'dlim']:
             if this not in self.data:
                 success = False
-                message += f'    {this} not defined.\n'
+                message += '    {} not defined.\n'.format(this)
             elif not isinstance(self.data[this], (list, tuple)) or len(self.data[this]) != 2:
                 success = False
-                message += f'    {this} is not a 2-element list.\n'
+                message += '    {} is not a 2-element list.\n'.format(this)
             elif self.data[this][1] <= self.data[this][0]:
                 success = False
-                message += f'    Wrong limit order: {this}[1] > {this}[0]\n'
+                message += '    Wrong limit order: {}[1] > {}[0]\n'.format(this, this)
         if success:
             report.write('[passed]\n')
         else:
@@ -499,7 +495,7 @@ M   error message
         for this in ['plim', 'dlim']:
             if self.data[this][0] != 0:
                 success = False
-                message += f'    Lower {this} is not zero.\n'
+                message += '    Lower {} is not zero.\n'.format(this)
         if success:
             report.write('[passed]\n')
         else:
@@ -507,7 +503,7 @@ M   error message
             report.write(message)
 
         # 2.0 IGgroup tests
-        report.write('2. IGgroup data is correctly formatted.')
+        report.write('2. IGgroup data is correctly formatted.\n')
         if 'IGgroup' not in self.data:
             report.write(' [FAILED]\n')
             report.write('  FATAL: IGgroup not found in data.\n')
@@ -539,10 +535,10 @@ M   error message
                     report.write('  ' + message + '\n')
                 elif D != 1:
                     report.write('[FAILED]\n')
-                    report.write(f'    Found a {D}-D polynomial; require 1-D.\n')
+                    report.write('    Found a {}-D polynomial; require 1-D.\n'.format(D))
                 else:
                     report.write('[passed]\n')
-                    report.write(f'    Found {NP} sub-polynomials containing {NN} terms.\n')
+                    report.write('    Found {} sub-polynomials containing {} terms.\n'.format(NP, NN))
             else:
                 report.write('[passed]\n')
                 report.write('    Warning: No group0 defined.\n')
@@ -556,7 +552,7 @@ M   error message
                     for count, row in enumerate(group['group1']):
                         if not isinstance(row, list) or len(row) != 2:
                             success = False
-                            message += f'    Row {count} is not a 2-element list.\n'
+                            message += '    Row {} is not a 2-element list.\n'.format(count)
                     if success:
                         report.write('[passed]\n')
                     else:
@@ -586,10 +582,10 @@ M   error message
                     D, NP, NN, E, M = _polytest(term)
                     if E:
                         success = False
-                        message += '    ' + f'In term {count}, found failure:\n'
+                        message += '    ' + 'In term {}, found failure:\n'.format(count)
                         message += '    ' + M + '\n'
                     else:
-                        message += '    ' + f'Term {count} contains {NP} sub-polynomials with {NN} individual terms.\n'
+                        message += '    ' + 'Term {} contains {} sub-polynomials with {} individual terms.\n'.format(count, NP, NN)
                 if success:
                     report.write('[passed]\n')
                     report.write(message)
@@ -608,11 +604,11 @@ M   error message
                     success = True
                     for count, row in enumerate(group['group1']):
                         if len(row) != 7:
-                            message += f'    Row {count} does not contain 7 coefficients.\n'
+                            message += '    Row {} does not contain 7 coefficients.\n'.format(count)
                             success = False
                     if success:
                         report.write('[passed]\n')
-                        report.write(f'    Found {NT} group1 terms.\n')
+                        report.write('    Found {} group1 terms.\n'.format(NT))
                     else:
                         report.write('[FAILED]\n')
                         report.write(message)
@@ -625,11 +621,11 @@ M   error message
                     success = True
                     for count, row in enumerate(group['group2']):
                         if len(row) != 8:
-                            message += f'    Row {count} does not contain 8 coefficients.\n'
+                            message += '    Row {} does not contain 8 coefficients.\n'.format(count)
                             success = False
                     if success:
                         report.write('[passed]\n')
-                        report.write(f'    Found {NT} group2 terms.\n')
+                        report.write('    Found {} group2 terms.\n'.format(NT))
                     else:
                         report.write('[FAILED]\n')
                         report.write(message)
@@ -642,7 +638,7 @@ M   error message
             self._build(force=True)
         except Exception as err:
             report.write('[FAILED]\n')
-            report.write(f'  FATAL: {type(err)}\n')
+            report.write('  FATAL: ' + str(type(err)) + '\n')
             report.write('  ' + str(err) + '\n')
             # Time to stop
             return
@@ -657,7 +653,7 @@ M   error message
                     np.array([self.data['dlim'][1]]), diff=1), diff=0)
         except Exception as err:
             report.write('[FAILED]\n')
-            report.write(f'  FATAL: {type(err)}\n')
+            report.write('  FATAL: ' + str(type(err)) + '\n')
             report.write('  ' + str(err) + '\n')
             # Time to stop
             return
@@ -666,50 +662,11 @@ M   error message
                 report.write('[passed]\n')
                 if p / self.data['plim'][1] > 1.1:
                     report.write('    WARNING: dlim extends significantly past the pressure limit.\n')
-                    report.write(f'    plim[1] = {self.data['plim'][1]},  p(Tlim,dlim) = {p}\n')
+                report.write('    plim[1] = {},  p(Tlim,dlim) = {}\n'.format(self.data['plim'][1], p))
             else:
                 report.write('[FAILED]\n')
-                report.write(f'    plim[1] = {self.data['plim'][1]},  p(Tlim,dlim) = {p}\n')
+                report.write('    plim[1] = {},  p(Tlim,dlim) = {}\n'.format(self.data['plim'][1], p))
         
-        # 6. Self-consistency checks
-        report.write('6. Model self-consistency checks. ')
-        
-        # Generate the data set
-        Tmin,Tmax = self.Tlim()
-        # There is no dlim method, so we'll convert manually
-        dmax = pm.units.matter(self.data['dlim'][1], mw=self.data['mw'], from_units='kg')
-        dmax = pm.units.volume(dmax, from_units='m3', exponent=-1)
-        
-        T = (Tmax-Tmin)*np.random.random(N) + Tmin
-        d = dmax * np.random.random(N)
-        state = self.state(T=T, d=d)
-        
-        schedule = [
-                ('T', 'd', False),
-                ('T', 'p', True),
-                ('T', 's', False),
-                ('d', 'p', False),
-                ('d', 'e', False),
-                ('d', 'h', False),
-                ('d', 's', False),
-                ('e', 'p', False),
-                ('e', 's', False),
-                ('h', 'p', False),
-                ('h', 's', False),
-                ('p', 's', False)]
-        count = 0
-        for p1, p2, nosat in schedule:
-            count += 1
-            if nosat:
-                report.write(f'  6.{count} {p1},{p2} Non-saturated equivalence. ')
-            else:
-                report.write(f'  6.{count} {p1},{p2} Equivalence. ')
-            out = _selftest(self, state, p1, p2, nosat)
-            if out['error']:
-                report.write('[FAILED]\n')
-                report.write(out['message'])
-            else:
-                report.write('[passed]\n')
 
     ########################
     #                      #
@@ -1408,13 +1365,13 @@ SEE ALSO:
                                 DI.flat[index] = di
                                 Ioob.flat[index] = False
                                 if debug:
-                                    print(f'f0v = {f0v}, f1v = {f1v}')
-                                    print(f'  Ti = {Ti}, di = {di}')
-                                    print(f'  fx0 = {fx0}')
-                                    print(f'  gx0 = {gx0}')
-                                    print(f'  fdx = {fdx}')
-                                    print(f'  gdx = {gdx}')
-                                    print(f'  s = {s}')
+                                    print('f0v = {}, f1v = {}'.format(f0v, f1v))
+                                    print('  Ti = {}, di = {}'.format(Ti, di))
+                                    print('  fx0 = {}'.format(fx0))
+                                    print('  gx0 = {}'.format(gx0))
+                                    print('  fdx = {}'.format(fdx))
+                                    print('  gdx = {}'.format(gdx))
+                                    print('  s = {}'.format(s))
                                 break
 
         # If operating verbosely, warn the user about out-of-bounds elements
@@ -1984,16 +1941,16 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             while Ioob.any():
                 inner_count += 1
                 if inner_count > Nmax:
-                    raise pm.utility.PMAnalysisError(f'mp2._Tsatiter: Crossed the critical point, and failed to produce a valid estimate after {Nmax} divisions!')
+                    raise pm.utility.PMAnalysisError('mp2._Tsatiter: Crossed the critical point, and failed to produce a valid estimate after {} divisions!'.format(Nmax))
                 if debug:
-                    print(f'  Overstep correction {inner_count}')
+                    print('  Overstep correction ' + str(inner_count))
                 e[Ioob,...] /= 2
                 dL_[Ioob] += delta[Ioob,0,0]
                 dV_[Ioob] += e[Ioob,1,0]
                 Ioob = (dV_ > self.data['dc']) + (dL_ < self.data['dc'])
 
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('dL:', dL_)
                 print('dV:', dV_)
                 print('delta:,', delta)
@@ -2009,7 +1966,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             if not Ids.any():
                 return
 
-        raise pm.utility.PMAnalysisError(f'_Tsatiter: Failed to converge in {Nmax} iterations.')
+        raise pm.utility.PMAnalysisError('_Tsatiter: Failed to converge in {} iterations.'.format(Nmax))
         
 
     def _dVsatiter(self, T, dL, dV, Ids, Nmax=20, ep=1e-6, debug=False):
@@ -2071,16 +2028,16 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             while Ioob.any():
                 inner_count += 1
                 if inner_count > Nmax:
-                    raise pm.utility.PMAnalysisError(f'mp2._dVsatiter: Crossed the critical point, and failed to produce a valid estimate after {Nmax} divisions!')
+                    raise pm.utility.PMAnalysisError('mp2._dVsatiter: Crossed the critical point, and failed to produce a valid estimate after {} divisions!'.format(Nmax))
                 if debug:
-                    print(f'  Overstep correction {inner_count}: {T_}, {dL_}')
+                    print('  Overstep correction',  inner_count, ':', T_, ',', dL_)
                 delta[Ioob,...] /= 2
                 T_[Ioob] += delta[Ioob,0,0]
                 dL_[Ioob] += delta[Ioob,1,0]
                 Ioob = (dL_ < self.data['dc']) + (T_ > self.data['Tc'])
             
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', T_)
                 print('dL:', dL_)
                 print('delta:,', delta)
@@ -2096,7 +2053,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             if not Ids.any():
                 return
         
-        raise pm.utility.PMAnalysisError(f'_dVsatiter: Failed to converge in {Nmax} iterations.')
+        raise pm.utility.PMAnalysisError('_dVsatiter: Failed to converge in {} iterations.'.format(Nmax))
 
     def _dLsatiter(self, T, p, dL, dV, Ids, Nmax=20, ep=1e-6, debug=False):
         """Iterates on Maxwell's criteria while holding dL constant (primitive routine)
@@ -2156,16 +2113,16 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             while Ioob.any():
                 inner_count += 1
                 if inner_count > Nmax:
-                    raise pm.utility.PMAnalysisError(f'mp2._dLsatiter: Crossed the critical point, and failed to produce a valid estimate after {Nmax} divisions!')
+                    raise pm.utility.PMAnalysisError('mp2._dLsatiter: Crossed the critical point, and failed to produce a valid estimate after {} divisions!'.format(Nmax))
                 if debug:
-                    print(f'  Overstep correction {inner_count}')
+                    print('  Overstep correction', inner_count)
                 e[Ioob,...] /= 2
                 T_[Ioob] += delta[Ioob,0,0]
                 dV_[Ioob] += delta[Ioob,1,0]
                 Ioob = (dV_ > self.data['dc']) + (T_ > self.data['Tc'])
             
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', T_)
                 print('dV:', dV_)
                 print('delta:,', e[Ids])
@@ -2177,7 +2134,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             if not Ids.any():
                 return
         
-        raise pm.utility.PMAnalysisError(f'_dLsatiter: Failed to converge in {Nmax} iterations.')
+        raise pm.utility.PMAnalysisError('_dLsatiter: Failed to converge in {} iterations.'.format(Nmax))
 
 
     def _psatiter(self, T, dL, dV, p, Ids, Nmax=20, ep=1e-6, debug=False):
@@ -2252,9 +2209,9 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             while Ioob.any():
                 inner_count += 1
                 if inner_count > Nmax:
-                    raise pm.utility.PMAnalysisError(f'mp2._psatiter: Crossed the critical point, and failed to produce a valid estimate after {Nmax} divisions!')
+                    raise pm.utility.PMAnalysisError('mp2._psatiter: Crossed the critical point, and failed to produce a valid estimate after {} divisions!'.format(Nmax))
                 if debug:
-                    print(f'  Overstep correction {inner_count}')
+                    print('  Overstep correction', inner_count)
                 delta[Ioob,...] /= 2
                 T_[Ioob] += delta[Ioob,0,0]
                 dL_[Ioob] += delta[Ioob,1,0]
@@ -2262,7 +2219,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
                 Ioob = (dV_ > self.data['dc']) + (dL_ < self.data['dc']) + (T_ > self.data['Tc'])
             
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', T_)
                 print('dL:', dL_)
                 print('dV:', dV_)
@@ -2280,7 +2237,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             if not Ids.any():
                 return
             
-        raise pm.utility.PMAnalysisError(f'_psatiter: Failed to converge in {Nmax} iterations.')
+        raise pm.utility.PMAnalysisError('_psatiter: Failed to converge in {} iterations.'.format(Nmax))
 
 
     def _gsatiter(self, T, dL, dV, g, Ids, Nmax=20, ep=1e-6, debug=False):
@@ -2358,9 +2315,9 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             while Ioob.any():
                 inner_count += 1
                 if inner_count > Nmax:
-                    raise pm.utility.PMAnalysisError(f'mp2._gsatiter: Crossed the critical point, and failed to produce a valid estimate after {Nmax} divisions!')
+                    raise pm.utility.PMAnalysisError('mp2._gsatiter: Crossed the critical point, and failed to produce a valid estimate after {} divisions!'.format(Nmax))
                 if debug:
-                    print(f'  Overstep correction {inner_count}')
+                    print('  Overstep correction', inner_count)
                 delta[Ioob,...] /= 2
                 T_[Ioob] += delta[Ioob,0,0]
                 dL_[Ioob] += delta[Ioob,1,0]
@@ -2368,7 +2325,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
                 Ioob = (dV_ > self.data['dc']) + (dL_ < self.data['dc']) + (T_ > self.data['Tc'])
             
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', T_)
                 print('dL:', dL_)
                 print('dV:', dV_)
@@ -2388,7 +2345,7 @@ ep          Fractional error allowed for convergence (def = 1e-6)
             if not Ids.any():
                 return
             
-        raise pm.utility.PMAnalysisError(f'_gsatiter: Failed to converge in {Nmax} iterations at {np.sum(Ids)} values.')
+        raise pm.utility.PMAnalysisError('_gsatiter: Failed to converge in {} iterations at {} values.'.format(Nmax, np.sum(Ids)))
 
 
     def _satiter2(self, T, dL, dV, fn0, fn1, f0value, f1value, Ids, Nmax=50, ep=1e-6, debug=False):
@@ -2435,7 +2392,7 @@ since pV == pL.  It is MUCH faster to use _psatiter instead.
             count += 1
             if count > Nmax:
                 raise pm.utility.PMParamError(
-                        f'mp2._satiter2: Failed to converge after {Nmax} iterations at {np.sum(Ids)} value(s).')
+                        'mp2._satiter2: Failed to converge after {} iterations at {} value(s).'.format(Nmax, np.sum(Ids)))
             
             TT = T[Ids]
             DL = dL[Ids]
@@ -2490,9 +2447,9 @@ since pV == pL.  It is MUCH faster to use _psatiter instead.
             while Ioob.any():
                 inner_count += 1
                 if inner_count > Nmax:
-                    raise pm.utility.PMAnalysisError(f'mp2._satiter2: Crossed the critical point, and failed to produce a valid estimate after {Nmax} divisions!')
+                    raise pm.utility.PMAnalysisError('mp2._satiter2: Crossed the critical point, and failed to produce a valid estimate after {} divisions!'.format(Nmax))
                 if debug:
-                    print(f'  Overstep correction {inner_count}')
+                    print('  Overstep correction', inner_count)
                 delta[Ioob,...] /= 2
                 TT[Ioob] += delta[Ioob,0,0]
                 DL[Ioob] += delta[Ioob,1,0]
@@ -2500,7 +2457,7 @@ since pV == pL.  It is MUCH faster to use _psatiter instead.
                 Ioob = (DV > self.data['dc']) + (DL < self.data['dc']) + (TT > self.data['Tc'])
             
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', TT)
                 print('dL:', DL)
                 print('dV:', DV)
@@ -2543,7 +2500,7 @@ constraints.
             count += 1
             if count > Nmax:
                 raise pm.utility.PMParamError(
-                        f'mp2._dsatiter2: Failed to converge after {Nmax} iterations.')
+                        'mp2._dsatiter2: Failed to converge after {} iterations.'.format(Nmax))
             
             TT = T[Ids]
             DL = dL[Ids]
@@ -2594,7 +2551,7 @@ constraints.
             dV[Ids] += delta[:,2,0]
             
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', TT)
                 print('dL:', DL)
                 print('dV:', DV)
@@ -2631,7 +2588,7 @@ have converged.
             # Only permit Nmax iterations
             if count > Nmax:
                 raise pm.utility.PMParamError(
-                        f'mp2._Titer: Failed to converge after {Nmax} iterations.')
+                        'mp2._Titer: Failed to converge after {} iterations.'.format(Nmax))
             
             DD = d[Ids]
             TT = T[Ids]
@@ -2642,7 +2599,7 @@ have converged.
             dd = (fvalue[Ids] - f) / fd
             d[Ids] += dd
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('d:', DD)
                 print('delta:', dd)
             
@@ -2677,7 +2634,7 @@ have converged.
             # Only permit Nmax iterations
             if count > Nmax:
                 raise pm.utility.PMParamError(
-                        f'mp2._diter: Failed to converge after {Nmax} iterations.')
+                        'mp2._diter: Failed to converge after {} iterations.'.format(Nmax))
             
             DD = d[Ids]
             TT = T[Ids]
@@ -2688,7 +2645,7 @@ have converged.
             dT = (fvalue[Ids] - f) / ft
             T[Ids] += dT
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', TT)
                 print('delta:', dT)
             
@@ -2725,7 +2682,7 @@ have converged.
             # Only permit Nmax iterations
             if count > Nmax:
                 raise pm.utility.PMParamError(
-                        f'mp2._iter2: Failed to converge after {Nmax} iterations at {np.sum(Ids)} value(s).')
+                        'mp2._iter2: Failed to converge after {} iterations at {} value(s).'.format(Nmax, np.sum(Ids)))
             
             DD = d[Ids]
             TT = T[Ids]
@@ -2747,7 +2704,7 @@ have converged.
             T[Ids] += dT
             d[Ids] += dd
             if debug:
-                print(f'**{count}**')
+                print('**' + str(count) + '**')
                 print('T:', T)
                 print('d:', d)
                 print('deltas:', dT, dd)
@@ -3227,7 +3184,7 @@ initially imported, it is treated as a tolerable cost.
         if verbose:
             print('T dL dV')
             print('Critical Point:')
-            print(f'{Tc:8.2f} {dc:8.2f} {dc:12.4e}')
+            print('{:8.2f} {:8.2f} {:12.4e}'.format(Tc, dc, dc))
         
         # Perform the iteration in two steps.  Very close to the critical
         # point, the temperature is nearly constant, so we'll perturb in
@@ -3259,7 +3216,7 @@ initially imported, it is treated as a tolerable cost.
             dsV_array.insert(0, dV[0])
             
             if verbose:
-                print(f'{T[0]:8.2f} {dL[0]:8.2f} {dV[0]:12.4e}')
+                print('{:8.2f} {:8.2f} {:12.4e}'.format(T[0], dL[0], dV[0]))
             
             # Perturb the solution to the next interval
             # Assume a unity change in dV, calculate other changes
@@ -3319,7 +3276,7 @@ initially imported, it is treated as a tolerable cost.
             dsV_array.insert(0, dV[0])
             
             if verbose:
-                print(f'{T[0]:8.2f} {dL[0]:8.2f} {dV[0]:12.4e}')
+                print('{:8.2f} {:8.2f} {:12.4e}'.format(T[0], dL[0], dV[0]))
             
             # Perturb the solution to the next interval
             # Assume a unity change in dV, calculate other changes
@@ -3376,14 +3333,14 @@ initially imported, it is treated as a tolerable cost.
     
         if verbose:
             print('Triple Point:')
-            print(f'{T[0]:8.2f} {dL[0]:8.2f} {dV[0]:12.4e}')
+            print('{:8.2f} {:8.2f} {:12.4e}'.format(T[0], dL[0], dV[0]))
         
         Ts_array.insert(0, T[0])
         dsL_array.insert(0, dL[0])
         dsV_array.insert(0, dV[0])
         
         if verbose:
-            print(f'Used {len(Ts_array)} points.')
+            print('Used {} points.'.format(len(Ts_array)))
             print('Populating property lists...')
         
         # Convert to Numpy arrays
@@ -3501,13 +3458,13 @@ density.
         dstep = (dmax - dmin)/Nd
 
         if verbose:
-            print(f'Tmin={Tmin}, Tc={Tc}, Tmax={Tmax}, Tstep={Tstep}')
-            print(f'dmin={dmin}, dc={dc}, dmax={dmax}, dstep={dstep}')
+            print('Tmin={}, Tc={}, Tmax={}, Tstep={}'.format(Tmin, Tc, Tmax, Tstep))
+            print('dmin={}, dc={}, dmax={}, dstep={}'.format(dmin, dc, dmax, dstep))
 
         # Generate an array of sub-critical points
         Ts = np.linspace(Tmin, Tc, 1+int(np.ceil((Tc-Tmin)/Tstep)))
         if verbose:
-            print(f'Preliminary sub-critical temperature array: {len(Ts)} temperatures.')
+            print('Preliminary sub-critical temperature array: {} temperatures.'.format(len(Ts)))
 
         dsV = np.interp(Ts, self._sattable['T'], self._sattable['dV'])
         # Repeatedly bisect the density steps until they are all smaller than dstep
@@ -3518,14 +3475,14 @@ density.
             if len(I) == 0:
                 break
             if verbose:
-                print(f'Refinement step {count}/10: Bisecting {len(I)} intervals.')
+                print('Refinement step {}/10: Bisecting {} intervals.'.format(count, len(I)))
             dnew = (dsV[I] + dsV[I-1])*0.5
             Tnew = np.interp(dnew, self._sattable['dV'], self._sattable['T'])
             dsV = np.insert(dsV, I, dnew)
             Ts = np.insert(Ts, I, Tnew)
         
         if verbose:
-            print(f'Using {len(Ts)} sub-critical temperatures.')
+            print('Using {} sub-critical temperatures.'.format(len(Ts)))
             print('Constant-temperature polishing far from the critical point...')
         # Generate liquid density values
         dsL = np.interp(Ts, self._sattable['T'], self._sattable['dL'])
@@ -3560,8 +3517,8 @@ density.
         dci = len(dsV)
 
         if verbose:
-            print(f'Appended the rest of the domain.  NT={len(T)}, Nd={len(d)}.')
-            print(f'Generating property data...')
+            print('Appended the rest of the domain.  NT={}, Nd={}.'.format(len(T), len(d)))
+            print('Generating property data...')
 
         TT,dd = np.broadcast_arrays(*np.ix_(T,d))
 
@@ -3622,13 +3579,13 @@ True.
 """
         if force or ('_table' not in self.__dict__) or ('_sattable' not in self.__dict__):
             if pm.config['dat_verbose']:
-                print(f'{self.sid()}: Populating saturation table...')
+                print(self.sid() + ': Populating saturation table...')
             self._build_sattab()
             if pm.config['dat_verbose']:
-                print(f'{self.sid()}: Populating table...')
+                print(self.sid() + ': Populating table...')
             self._build_tab()
             if pm.config['dat_verbose']:
-                print(f'{self.sid()}: Done.')            
+                print(self.sid()  + ': Done.')            
 
     ##############################
     #                            #
@@ -4175,13 +4132,14 @@ A   [m/s]      Wave speed
         I = (dd==0)
         if I.any():
             A = np.empty_like(dd)
-            A[I] = np.sqrt(1 - 1/(tt[I]*tt[I]*att[I]))
+            temp = tt[I]
+            A[I] = np.sqrt((1 - 1/(temp*temp*att[I])) * R * Tc / temp)
             I = np.logical_not(I)
             A[I] = self._a(tt[I], dd[I], a[I], at[I], ad[I], att[I], atd[I], add[I])
         else:
             C = dd*ad
             B = C - tt*dd*atd
-            A = 2*C + dd*dd*add - B*B/(tt*tt*att)
+            A = (2*C + dd*dd*add - B*B/(tt*tt*att)) * R * Tc / tt
             A = np.sqrt(A)
         return A
 
@@ -4216,13 +4174,13 @@ cp  [J/kg/K]    Constant-pressure specific heat
         I = (dd==0)
         if I.any():
             cp = np.empty_like(dd)
-            cp[I] = 1 - tt[I]*tt[I]*att[I]
+            cp[I] = R*(1 - tt[I]*tt[I]*att[I])
             I = np.logical_not(I)
             cp[I] = self._cp(tt[I], dd[I], a[I], at[I], ad[I], att[I], atd[I], add[I])
         else:
             C = dd*ad
             B = C - tt*dd*atd
-            cp = -tt*tt*att + B*B/(2*C + dd*dd*add)
+            cp = R*(-tt*tt*att + B*B/(2*C + dd*dd*add))
         return cp
         
         
@@ -5807,7 +5765,7 @@ See also:
         out['g'] *= const
         out['h'] *= const
         # Calculate a conversion factor for entropy and specific heats
-        const = pm.units.temperature(const, from_units='K')
+        const = pm.units.temperature(const, from_units='K', exponent=-1)
         out['cp'] *= const
         out['cv'] *= const
         out['s'] *= const

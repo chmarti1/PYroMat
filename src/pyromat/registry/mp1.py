@@ -342,21 +342,21 @@ Test criteria:
             # Loop through the coefficient groups
             for cgi,cc in enumerate(coef):
                 if not isinstance(cc, (list,tuple)):
-                    return True, f'Coef. group {cgi} was neither a list nor a tuple.'
+                    return True, 'Coef. group {} was neither a list nor a tuple.'.format(cgi)
                 # Check pre- and post-exponents
                 pre = cc[0]
                 post = cc[1]
                 if not isinstance(pre, (int,float)):
-                    return True, f'In coef. group {cgi} pre-exponent must be scalar. Found: {pre}'
+                    return True, 'In coef. group {} pre-exponent must be scalar. Found: {}'.format(cgi, pre)
                 if not isinstance(post, (int,float)):
-                    return True, f'In coef. group {cgi} post-exponent must be scalar. Found: {post}'
+                    return True, 'In coef. group {} post-exponent must be scalar. Found: {}'.format(post)
                 for ti, term in enumerate(cc[2:]):
                     if not isinstance(term,(list,tuple)):
-                        return True, f'In coef. group {cgi}, the {ti} term is neither a list nor a tuple: {term}'
+                        return True, 'In coef. group {}, the {} term is neither a list nor a tuple: {}'.format(cgi, ti, term)
                     if len(term) != 2:
-                        return True, f'In coef. group {cgi}, the {ti} term should have 2 elements.  Found: {term}'
+                        return True, 'In coef. group {}, the {} term should have 2 elements.  Found: {}'.format(cgi, ti, term)
                     if not isinstance(term[0], int) or term[0] <0:
-                        return True, f'In coef. group {cgi}, the {ti} term exponent was not a non-negative integer.  {term}'
+                        return True, 'In coef. group {}, the {} term exponent was not a non-negative integer.  {}'.format(cgi, ti, term)
 
             return False, ''
             
@@ -364,26 +364,26 @@ Test criteria:
             # Loop through the coefficient groups
             for cgi,cc in enumerate(coef):
                 if not isinstance(cc, (list,tuple)):
-                    return True, f'Coef. group {cgi} was neither a list nor a tuple.'
+                    return True, 'Coef. group {} was neither a list nor a tuple.'.format(cgi)
                 # Check pre- and post-exponents
                 pre = cc[0]
                 post = cc[1]
                 if not isinstance(pre, list) or len(pre) != 2:
-                    return True, f'In coef. group {cgi} pre-exponent must be a two-element list. Found: {pre}'
+                    return True, 'In coef. group {} pre-exponent must be a two-element list. Found: {}'.format(cgi, pre)
                 if not isinstance(post, list) or len(post) != 2:
-                    return True, f'In coef. group {cgi} post-exponent must be a two-element list. Found: {post}'
+                    return True, 'In coef. group {} post-exponent must be a two-element list. Found: {}'.format(cgi, post)
                 prex,prey = pre
                 postx,posty = post
                 if not isinstance(prex, (int,float)) or not isinstance(prey, (int,float)) or not isinstance(postx, (int,float)) or not isinstance(posty, (int,float)):
-                    return True, f'In coef. group {cgi}, pre- and post-exponents must be scalars.  Pre: {pre}, Post: {post}'
+                    return True, 'In coef. group {}, pre- and post-exponents must be scalars.  Pre: {}, Post: {}'.format(cgi, pre, post)
                 
                 for ti, term in enumerate(cc[2:]):
                     if not isinstance(term,(list,tuple)):
-                        return True, f'In coef. group {cgi}, the {ti} term is neither a list nor a tuple: {term}'
+                        return True, 'In coef. group {}, the {} term is neither a list nor a tuple: {}'.format(cgi, ti, term)
                     if len(term) != 3:
-                        return True, f'In coef. group {cgi}, the {ti} term should have 3 elements.  Found: {term}'
+                        return True, 'In coef. group {}, the {} term should have 3 elements.  Found: {}'.format(cgi, ti, term)
                     if not isinstance(term[0], int) or term[0] <0:
-                        return True, f'In coef. group {cgi}, the {ti} term exponent was not a non-negative integer.  {term}'
+                        return True, 'In coef. group {}, the {} term exponent was not a non-negative integer.  {}'.format(cgi, ti, term)
 
             return False, ''
 
@@ -1241,7 +1241,7 @@ param       A dicitonary of keyword arguments are passed directly to the
         count = 0
         while Ids.any():
             if count>Nmax:
-                pm.utility.print_warning(f'_HYBRID1: Failed to converge for {Ids.sum()} elements in {Nmax} iterations.')
+                pm.utility.print_warning('_HYBRID1: Failed to converge for {} elements in {} iterations.'.format(Ids.sum(), Nmax))
                 return
             
             if verbose:
@@ -1327,7 +1327,7 @@ param       A dicitonary of keyword arguments are passed directly to the
             count += 1
 
         if verbose:
-            print(f"Converged for all elements in {count} iterations.")
+            print('Converged for all elements in {} iterations.'.format(count))
 
 
     def _tditer(self, T, d, fn, diff=1, debug=False):

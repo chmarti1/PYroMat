@@ -606,7 +606,7 @@ requirement.
             elif q == 1:
                 out += (s,)
             else:
-                raise pm.utility.PMParamError(f'IgtMix: cannot broadcast shapes: {qshape}, {sshape}')
+                raise pm.utility.PMParamError('IgtMix: cannot broadcast shapes: {}, {}'.format(qshape, sshape))
                 
         return out
         
@@ -807,7 +807,7 @@ _argparse decides which to populate based on what is most efficient.
                 
                 # Otherwise, this is an illegal combination!
             else:
-                raise pm.utility.PMParamError(f'Cannot simultaneously specify parameters: {args}')
+                raise pm.utility.PMParamError('Cannot simultaneously specify parameters: {}'.format(args))
         # If temperature is specified
         elif 'T' in kwarg:
             # There isn't much work to do
@@ -1009,17 +1009,17 @@ Accepts pressure in Pa.
         else:
             for subst,qty in zip(self._c[:-1], self._q[:-1]):
                 qty = pm.units.matter(qty, subst.mw(), from_units='kmol')
-                out += f'{qty}{subst.hill()} + '
+                out += str(qty) + subst.hill()
             subst = self._c[-1]
             qty = pm.units.matter(self._q[-1], subst.mw(), from_units='kmol')
-            out += f'{qty}{subst.hill()}'
+            out += str(qty) + subst.hill()
         return out
         
         
     def __repr__(self):
         """REPR - short command-line representation
 """
-        return f'<IgtMix, {len(self._c)} subst, {self.shape()}>'
+        return '<IgtMix, {} subst, {}>'.format(len(self._c), self.shape())
         
     
     def shape(self):

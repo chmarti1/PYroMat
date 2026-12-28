@@ -405,20 +405,6 @@ temperature into the currently configured temperature units.
 """
         return pm.units.pressure(self['def_p'], from_units = self['def_p_unit'])
         
-        
-
-
-def get_config( param, dtype=None, verbose=True ):
-    """**DEPRECIATED**
-This is only left for reverse compatibility.  The present implementation
-permits direct access to pyro.config.
-
-Equivalent to 
-pm.config[param]
-
-dtype and verbose keywords are now ignored.
-"""
-    return pm.config[param]
 
 
 

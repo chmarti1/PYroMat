@@ -237,3 +237,12 @@ The version increments between 2.0.1 and 2.0.4 were primarily spent correcting i
     - Added more force, energy, and volume units
 - Corrected undocumented bug in `PYroMatModel.hill()`. Crashed when displaying ionization levels greater than 1.
 
+## Version 3.0.2
+- Scrubbed instances of `f''` and `f""` strings to improve reverse compatibility.
+    - Found in mp1, mp2, ig, ig2, igmix, reg, utility, units, igtools
+- Corrected units module documentation corrupted during a git merge.
+- Corrected bugs in `mp2._cp()` and `mp._a()` causing them to return dimensionless values (github issue #113).
+- Corrected bug in `mp2.state()` causing it to convert the temperature in R, cp, cv, and s incorrectly (github issue #112).
+- Removed `pm.utility.get_config()`, which was marked for removal.
+    - Found out-dated use in `pm.units`
+

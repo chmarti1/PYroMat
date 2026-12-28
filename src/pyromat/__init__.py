@@ -44,7 +44,7 @@ To search for species, see the info() funciton's other features
 # utility.load_config() checks this value to establish the read-only version
 # setup.py looks for this line to establish the version
 # MUST be unindented
-__version__ = "3.0.1"
+__version__ = "3.0.2"
 
 
 # loading the PYroMat utility functions

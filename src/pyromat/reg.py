@@ -148,8 +148,8 @@ data['fromfile']
         # Finally, verify that the id string obeys the formatting rules
         parts = self.data['id'].split('.')
         if len(parts) != 2 or len(parts[0]) == 0 or len(parts[1]) == 0:
-            pm.utility.print_error(f'Illegal ID string in a {repr(self.__class__)} file: {self.data["filename"]}.  ID strings must be of the form "<collection>.<identifier>".')
-            pm.utility.print_error(f'Found: {self.data["id"]}')
+            pm.utility.print_error('Illegal ID string in a ' + repr(self.__class__) + ' file: ' + self.data["filename"] + '.  ID strings must be of the form "<collection>.<identifier>".')
+            pm.utility.print_error('Found: ' + self.data["id"])
             raise pm.utility.PMDataError('_test_basic(): Illegal ID string.')
 
     def _build(self):
@@ -193,7 +193,7 @@ preceeding the '.' character.  If a substance is encountered without a
 """
         parts = self.data['id'].split('.',1)
         if len(parts)==1:
-            raise pm.utility.PMDataError(f'collection(): Substance has no collection: {self.data["id"]}')
+            raise pm.utility.PMDataError('collection(): Substance has no collection: ' + {self.data["id"]})
         return parts[0]
         
     def names(self):
@@ -292,7 +292,7 @@ to build the string.  Otherwise, hill() uses the substance ID string.
                 if this in contents:
                     out += this
                     if aa[this] != 1:
-                        out += f"{aa[this]}"
+                        out += str(aa[this])
                     contents.remove(this)
             # If there is charge, stash it for later
             charge = 0
@@ -304,7 +304,7 @@ to build the string.  Otherwise, hill() uses the substance ID string.
             for this in contents:
                 out += this
                 if aa[this] != 1:
-                    out += f'{aa[this]}'
+                    out += str(aa[this])
             # Finally, add on any ionization
             if charge < 0:
                 out += '-'

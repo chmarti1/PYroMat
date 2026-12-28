@@ -1,7 +1,6 @@
 """Unit conversion module for PYroMat
 
 To print a summary of all conversions supplied, call
-<<<<<<< HEAD
 >>> pm.units.show()
          length : km m cm mm um nm A in nmi ft yd mile mi 
            time : ns us ms s min hr day year 
@@ -14,27 +13,12 @@ To print a summary of all conversions supplied, call
                     USgal UKgal qt pt cup floz oz tbsp tsp 
        pressure : Pa kPa MPa GPa bar atm Torr mmHg mmH2O psi psf ksi 
                     inHg inH2O 
-=======
->>> units.show()
-         length : km m dm cm mm um nm A in nmi ft yd mile mi 
-           time : ns us ms s min hr day year 
-           mass : kg g mg lbm lb oz slug u amu 
-          force : N kN lb kgf lbf oz 
-          molar : kmol mol lbmol n Nm3 Ncum NL Ncc scf sci 
-    temperature : K C F R eV 
-         energy : J kJ cal kcal eV BTU 
-         volume : m3 dm3 mm3 cm3 in3 ft3 L mL uL cum cc cumm cuin cuft 
-                    gal USgal UKgal qt pt 
-       pressure : Pa kPa MPa GPa bar atm Torr mmHg mmH2O psi psf ksi 
-                    inHg inH2O 
        
 See also...
   abs_to_gauge()        Absolute to gauge pressure
   gauge_to_abs()        Gauge to absolute pressure
   matter()              Moles and mass conversions
   temperature_scale()   Correct handling of non-absolute temperatures
-
->>>>>>> 5f512ec9a407c126a9f290df8f0fee625baf6ccc
 
 To obtain a list for the units recognized by a particular conversion
 class, call the get() method,
@@ -65,7 +49,7 @@ default values in parentheses.
 const_k     1.38064852e-23      J/K             Boltzmann's constant
 const_Na    6.022140857e23      count/mol       Avagardo's number
 const_q     1.602176634e-19     coulomb/e       Elementary charge
-const_Nc    6.24150934e18       count/coulomb   Definition of a Coulomb (1/e)
+const_Nc    6.24150934e18       count/coulomb   Definition of a Coulomb
 const_Ru    (k*Na)              J/mol/K         Ideal gas constant
 const_Tstd  (273.15)            K               Standard temperature
 const_pstd  (1.01325)           bar             Standard pressure
@@ -132,9 +116,9 @@ There is an optional config_default parameter that can be used to specify
 the behavior of the 'to_units' and 'from_units' strings if they are not
 specified when the conversion is evoked.  The config_default does NOT
 define the default unit string; rather it specifies the parameter name
-to query using pm.utility.get_config() for the default units.  This
-allows users to completely reconfigure the PYroMat unit system on the
-fly.
+to query using pm.config for the globally configured default units.  
+This allows users to completely reconfigure the PYroMat unit system on 
+the fly.
 """
         self.table = table
         self.config_default = config_default
@@ -619,10 +603,10 @@ If the from_units or the to_units values are not specified, the pyromat
 
     # Check to be certain from_units is specified
     if from_units is None:
-        from_units = pm.utility.get_config('unit_matter')
+        from_units = pm.config['unit_matter']
     # Repeat for to_units.  Are they specified?
     if to_units is None:
-        to_units = pm.utility.get_config('unit_matter')
+        to_units = pm.config['unit_matter']
 
     if from_units == to_units:
         return value

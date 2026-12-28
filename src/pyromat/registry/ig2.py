@@ -236,7 +236,7 @@ _argparse decides which to populate based on what is most efficient.
                 p = self.data['pref'] * np.exp((s0-s)/pm.units.const_Ru)
                 # Otherwise, this is an illegal combination!
             else:
-                raise pm.utility.PMParamError(f'Cannot simultaneously specify parameters: {args}')
+                raise pm.utility.PMParamError('Cannot simultaneously specify parameters: {}'.format(args))
         # If temperature is specified
         elif 'T' in kwarg:
             # There isn't much work to do
