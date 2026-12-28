@@ -5303,7 +5303,7 @@ See also:
         out['hL'] *= const
         out['hV'] *= const
         # Calculate a conversion factor for entropy and specific heats
-        const = pm.units.temperature(const, from_units='K')
+        const = pm.units.temperature(const, from_units='K', exponent=-1)
         out['cpL'] *= const
         out['cpV'] *= const
         out['cvL'] *= const
@@ -5807,7 +5807,7 @@ See also:
         out['g'] *= const
         out['h'] *= const
         # Calculate a conversion factor for entropy and specific heats
-        const = pm.units.temperature(const, from_units='K')
+        const = pm.units.temperature(const, from_units='K', exponent=-1)
         out['cp'] *= const
         out['cv'] *= const
         out['s'] *= const

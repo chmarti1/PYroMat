@@ -775,6 +775,26 @@ class TestRefs:
 
 class TestState:
 
+    @pytest.mark.parametrize('unit, temperature', [('F', 260.33), ('R', 720)])
+    @pytest.mark.parametrize('method, kwargs, props', [
+        ('state', {'p': 1}, ('s', 'cp', 'cv')),
+        ('satstate', {}, ('sL', 'sV', 'cpL', 'cpV', 'cvL', 'cvV')),
+    ])
+    def test_state_temperature_units(self, unit, temperature, method, kwargs, props):
+        state = getattr(pm.get('mp.H2O'), method)
+        original_unit = pm.config['unit_temperature']
+        try:
+            pm.config['unit_temperature'] = 'K'
+            kelvin = state(T=400, **kwargs)
+            pm.config['unit_temperature'] = unit
+            converted = state(T=temperature, **kwargs)
+        finally:
+            pm.config['unit_temperature'] = original_unit
+
+        # A degree Fahrenheit or Rankine spans 5/9 of a kelvin.
+        for prop in props:
+            assert converted[prop] == approx(kelvin[prop] * 5 / 9)
+
     @pytest.fixture(params=(refs[key] for key in refs), ids=(refs.keys()))
     def refdat(self, request):
         return {'sub': pm.get(request.param['sub']),
