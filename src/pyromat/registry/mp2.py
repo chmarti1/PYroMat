@@ -666,10 +666,10 @@ M   error message
                 report.write('[passed]\n')
                 if p / self.data['plim'][1] > 1.1:
                     report.write('    WARNING: dlim extends significantly past the pressure limit.\n')
-                    report.write(f'    plim[1] = {self.data['plim'][1]},  p(Tlim,dlim) = {p}\n')
+                    report.write(f'    plim[1] = {self.data["plim"][1]},  p(Tlim,dlim) = {p}\n')
             else:
                 report.write('[FAILED]\n')
-                report.write(f'    plim[1] = {self.data['plim'][1]},  p(Tlim,dlim) = {p}\n')
+                report.write(f'    plim[1] = {self.data["plim"][1]},  p(Tlim,dlim) = {p}\n')
         
         # 6. Self-consistency checks
         report.write('6. Model self-consistency checks. ')
