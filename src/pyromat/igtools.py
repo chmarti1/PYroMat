@@ -326,6 +326,9 @@ _q      is a numpy array of quantities in kmol. The first index in the
 _c      is a numpy array of ideal gas instances that make up the mixture.
 """
 
+    # Let NumPy left operands defer to __rmul__ instead of iterating over gases.
+    __array_priority__ = 1000
+
     def __init__(self, contents=None, units=None, **kwarg):
         
         # Before we do anything, let's deal with the cases that call for
@@ -346,7 +349,7 @@ _c      is a numpy array of ideal gas instances that make up the mixture.
         elif isinstance(contents, str):
             return self.__init__(contents=parse_mixstr(contents), units=units)
         # If contents is a base PYroMat class
-        elif isinstance(contents, pm.reg.__basedata__):
+        elif isinstance(contents, pm.reg.PYroMatModel):
             return self.__init__(contents={contents:1}, units=units)
         # if the contents is a list or tuple of constituents
         elif isinstance(contents, (list, tuple)):
@@ -372,7 +375,7 @@ _c      is a numpy array of ideal gas instances that make up the mixture.
                 # This will raise a meaningful error if it is not found
                 self._c.append(pm.get(sid))
             # If this is a PM data class
-            elif isinstance(sid,pm.reg.__basedata__):
+            elif isinstance(sid,pm.reg.PYroMatModel):
                 # Verify that it's an ideal gas first
                 if sid.collection() != 'ig':
                     raise pm.utility.PMParamError('IgtMix constituent was not an ideal gas: ' + sid.sid())
@@ -548,7 +551,7 @@ returns None.
             if '.' not in index:
                 index = 'ig.' + index
             for ii,this in enumerate(self._c):
-                if isinstance(this,pm.reg.__basedata__) and this.sid()==index:
+                if isinstance(this,pm.reg.PYroMatModel) and this.sid()==index:
                     return ii
             return None
         # If we're looking for anything else...
@@ -1085,7 +1088,7 @@ units   Optional units string specifies the units of the quantity being
             subst = pm.get(sid)
             
         # If this is a PM data class
-        elif isinstance(sid,pm.reg.__basedata__):
+        elif isinstance(sid,pm.reg.PYroMatModel):
             # Verify that it's an ideal gas first
             if sid.collection() != 'ig':
                 raise pm.utility.PMParamError('IgtMix constituent was not an ideal gas: ' + sid.sid())
