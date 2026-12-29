@@ -53,6 +53,16 @@ class TestDefinitions:
         assert air['N2'] == 3.76
         assert air['O2'] == 1
 
+    @pytest.mark.parametrize('factor', [np.float64(3), np.array(3), np.array([2, 3])])
+    def test_numpy_left_multiply(self, factor):
+        mix = IgtMix('2 N2 + O2')
+        scaled = factor * mix
+        assert isinstance(scaled, IgtMix)
+        np.testing.assert_allclose(scaled['N2'], 2 * np.atleast_1d(factor))
+        np.testing.assert_allclose(scaled['O2'], np.atleast_1d(factor))
+        assert mix['N2'] == 2
+        assert mix['O2'] == 1
+
     def test_from_igmix_def(self):
         air = igt.fromigmix(pm.get('ig.air'))
         print(air)
